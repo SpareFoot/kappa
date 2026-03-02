@@ -1,4 +1,11 @@
 PyYAML>=3.11
-boto3>=1.2.3
-click>=5.1
+boto3>=1.2.3,<1.34.0
+click>=5.1,<8.2
+# Pin transitive deps to latest Python 3.7 compatible versions.
+# Security fixes for zipp (CVE-2024-5569) and urllib3 (CVE-2025-50181, etc.)
+# require Python >=3.8/3.9. These pins are the safest versions available for
+# Python 3.7. Unfixable CVEs are formally documented in .snyk policy file.
+importlib-metadata>=6.7.0,<6.8.0; python_version < "3.8"
+zipp>=3.9.1,<3.10.0; python_version < "3.8"
+urllib3>=1.26.20,<2.0.0
 placebo>=0.8.1
