@@ -1,0 +1,145 @@
+# Snyk (https://snyk.io) policy file
+# This project is locked to Python 3.7.17 across many systems and cannot be
+# upgraded at this time. All security fixes listed below require Python 3.8+
+# or 3.9+, making them impossible to apply without a runtime upgrade.
+# Each entry documents the accepted risk and includes an expiry date for review.
+version: v1.25.0
+language-settings:
+  python: "3.7"
+ignore:
+  # zipp - Infinite Loop (CWE-835)
+  # CVE-2024-5569 | CVSS 6.9 Medium
+  # Fix: zipp>=3.19.1 — requires Python >=3.8
+  # Last Python 3.7 compatible version: zipp==3.9.1 (still vulnerable)
+  # Dependency path: click -> importlib-metadata -> zipp (python_version < "3.8")
+  # Mitigation: Do not pass untrusted zip files to zipp.Path APIs.
+  SNYK-PYTHON-ZIPP-7430899:
+    - '*':
+        reason: >-
+          Fix requires zipp>=3.19.1 which needs Python>=3.8.
+          Project is locked to Python 3.7.17. Using zipp==3.9.1 (latest
+          Python 3.7 compatible). Risk accepted pending Python upgrade.
+        expires: 2026-09-01T00:00:00.000Z
+
+  # urllib3 - Open Redirect (CWE-601)
+  # CVE-2025-50181 | CVSS 6.0 Medium
+  # Fix: urllib3>=2.5.0 — requires Python >=3.9
+  # NOTE: Snyk advisory explicitly states "botocore users are not affected."
+  # This project uses boto3 (which uses botocore), so actual risk is very low.
+  SNYK-PYTHON-URLLIB3-10390194:
+    - '*':
+        reason: >-
+          Fix requires urllib3>=2.5.0 which needs Python>=3.9.
+          Project is locked to Python 3.7.17. Additionally, Snyk advisory
+          explicitly states botocore (and thus boto3) users are NOT affected.
+          Risk accepted pending Python upgrade.
+        expires: 2026-09-01T00:00:00.000Z
+
+  # urllib3 - Allocation of Resources Without Limits (CWE-770)
+  # CVE-2025-66418 | CVSS 8.9 High
+  # Fix: urllib3>=2.6.0 — requires Python >=3.9
+  # Workaround: Set preload_content=False and limit content-encoding headers.
+  SNYK-PYTHON-URLLIB3-14192443:
+    - '*':
+        reason: >-
+          Fix requires urllib3>=2.6.0 which needs Python>=3.9.
+          Project is locked to Python 3.7.17. Workaround applied: responses
+          should use preload_content=False with content-encoding validation.
+          Risk accepted pending Python upgrade.
+        expires: 2026-09-01T00:00:00.000Z
+
+  # urllib3 - Improper Handling of Highly Compressed Data (CWE-409)
+  # CVE-2025-66471 | CVSS 8.9 High
+  # Fix: urllib3>=2.6.0 — requires Python >=3.9
+  # Workaround: Limit or validate content-encoding before reading response data.
+  SNYK-PYTHON-URLLIB3-14192442:
+    - '*':
+        reason: >-
+          Fix requires urllib3>=2.6.0 which needs Python>=3.9.
+          Project is locked to Python 3.7.17. Workaround applied: validate
+          content-encoding headers before reading compressed responses.
+          Risk accepted pending Python upgrade.
+        expires: 2026-09-01T00:00:00.000Z
+
+  # urllib3 - Improper Handling of Highly Compressed Data (CWE-409)
+  # CVE-2025-??? | CVSS 8.9 High
+  # Fix: urllib3>=2.6.3 — requires Python >=3.9
+  # Workaround: Validate content-encoding headers before reading compressed responses.
+  SNYK-PYTHON-URLLIB3-14896210:
+    - '*':
+        reason: >-
+          Fix requires urllib3>=2.6.3 which needs Python>=3.9.
+          Project is locked to Python 3.7.17. Workaround applied: validate
+          content-encoding headers before reading compressed responses.
+          Risk accepted pending Python upgrade.
+        expires: 2026-09-01T00:00:00.000Z
+
+  # filelock - Time-of-check Time-of-use (TOCTOU) Race Condition (CWE-367)
+  # CVSS 5.1 Medium | Fix: filelock>=3.20.3 — requires Python >=3.10
+  # Introduced by: tox==1.7.1 > virtualenv > filelock@3.12.2
+  # Dev-only dependency. Unfixable on Python 3.7.
+  SNYK-PYTHON-FILELOCK-14458335:
+    - '*':
+        reason: >-
+          Fix requires filelock>=3.20.3 which needs Python>=3.10.
+          Project is locked to Python 3.7.17. This is a transitive dev-only
+          dependency (tox > virtualenv > filelock). Risk accepted pending
+          Python upgrade.
+        expires: 2026-09-01T00:00:00.000Z
+
+  # filelock - Symlink Attack (CWE-61)
+  # CVSS Medium | Fix: filelock>=3.20.3 — requires Python >=3.10
+  # Introduced by: tox==1.7.1 > virtualenv > filelock@3.12.2
+  # Dev-only dependency. Unfixable on Python 3.7.
+  SNYK-PYTHON-FILELOCK-14912448:
+    - '*':
+        reason: >-
+          Fix requires filelock>=3.20.3 which needs Python>=3.10.
+          Project is locked to Python 3.7.17. This is a transitive dev-only
+          dependency (tox > virtualenv > filelock). Risk accepted pending
+          Python upgrade.
+        expires: 2026-09-01T00:00:00.000Z
+
+  # virtualenv - Symlink Attack (CWE-61)
+  # CVSS Low | Fix: virtualenv>=20.36.1 — requires Python >=3.8
+  # Introduced by: tox==1.7.1 > virtualenv@20.26.6
+  # Dev-only dependency. Unfixable on Python 3.7.
+  SNYK-PYTHON-VIRTUALENV-14912451:
+    - '*':
+        reason: >-
+          Fix requires virtualenv>=20.36.1 which needs Python>=3.8.
+          Project is locked to Python 3.7.17. This is a transitive dev-only
+          dependency (tox > virtualenv). Risk accepted pending Python upgrade.
+        expires: 2026-09-01T00:00:00.000Z
+
+  # requests - Always-Incorrect Control Flow Implementation (CWE-670)
+  # CVE-2024-35195 | CVSS 5.6 Medium
+  # Fix: requests>=2.32.2 — requires Python >=3.8
+  # Partial fix applied: upgraded from requests==2.10.0 to requests==2.31.0
+  # (latest Python 3.7 compatible version, fixes Critical CVE-2018-18074 and
+  # Medium CVE-2023-32681). This CVE remains unfixable on Python 3.7.
+  # Only affects dev dependencies, not shipped to production.
+  SNYK-PYTHON-REQUESTS-6928867:
+    - '*':
+        reason: >-
+          Fix requires requests>=2.32.2 which needs Python>=3.8.
+          Project is locked to Python 3.7.17. Upgraded to requests==2.31.0
+          (latest Python 3.7 compatible). This is a dev-only dependency.
+          Risk accepted pending Python upgrade.
+        expires: 2026-09-01T00:00:00.000Z
+
+  # requests - Insertion of Sensitive Information Into Sent Data (CWE-201)
+  # CVE-2024-47081 | CVSS 5.7 Medium
+  # Fix: requests>=2.32.4 — requires Python >=3.8
+  # Partial fix applied: upgraded from requests==2.10.0 to requests==2.31.0
+  # (latest Python 3.7 compatible version). This CVE remains unfixable on Python 3.7.
+  # Only affects dev dependencies, not shipped to production.
+  SNYK-PYTHON-REQUESTS-10305723:
+    - '*':
+        reason: >-
+          Fix requires requests>=2.32.4 which needs Python>=3.8.
+          Project is locked to Python 3.7.17. Upgraded to requests==2.31.0
+          (latest Python 3.7 compatible). This is a dev-only dependency.
+          Risk accepted pending Python upgrade.
+        expires: 2026-09-01T00:00:00.000Z
+
